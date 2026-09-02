@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="蒋康的个人作品集：市场营销、数据分析、内容创作与 AI 工作流。">
+  <title>蒋康 | 市场营销 · 增长 · 内容创作</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#86d028',
+              greenHover: '#76b821',
+              greenDark: '#5a9216',
+              tealDark: '#0b191e',
+              glow: 'rgba(134, 208, 40, 0.4)'
+            }
+          },
+          fontFamily: {
+            heading: ['Syne', '"Noto Sans SC"', 'sans-serif'],
+            serif: ['"Instrument Serif"', '"Noto Sans SC"', 'serif'],
+            sans: ['"Space Grotesk"', '"Noto Sans SC"', 'sans-serif']
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-slow': 'bounce 2.5s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+            'marquee': 'marquee 30s linear infinite'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' }
+            },
+            glow: {
+              '0%': { textShadow: '0 0 18px rgba(134, 208, 40, 0.25)' },
+              '100%': { textShadow: '0 0 34px rgba(134, 208, 40, 0.6)' }
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0b191e] text-white font-sans antialiased overflow-x-hidden min-h-screen relative flex flex-col justify-between selection:bg-brand-green selection:text-[#0b191e]">
+
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <video id="heroVideo" autoplay loop muted playsinline preload="metadata"
+      poster="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/hero-bg-glass-ball-1_5mb.mp4"
+      class="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-1000 ease-out">
+      <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/hero-bg-glass-ball-1_5mb.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 video-overlay"></div>
+  </div>
+
+  <header id="siteHeader" class="w-full fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="relative w-10 h-10 rounded-full border border-white/20 bg-white/5 backdrop-blur-md flex items-center justify-center shrink-0">
+          <i data-lucide="zap" class="w-5 h-5 text-brand-green"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-brand-green animate-pulse border border-[#0b191e]"></span>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-heading font-extrabold tracking-[0.18em] text-white text-lg sm:text-xl">JIANG KANG</span>
+          <span class="block text-[9px] sm:text-[10px] font-semibold tracking-[0.25em] text-white/60 uppercase mt-1">MARKETING PORTFOLIO 2026</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 lg:gap-10" aria-label="主导航">
+        <a href="#about" class="nav-link text-xs lg:text-sm font-semibold tracking-widest text-white/80 hover:text-white uppercase relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-green hover:after:w-full after:transition-all after:duration-300">关于</a>
+        <a href="#experience" class="nav-link text-xs lg:text-sm font-semibold tracking-widest text-white/80 hover:text-white uppercase relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-green hover:after:w-full after:transition-all after:duration-300">经历</a>
+        <a href="#work" class="nav-link text-xs lg:text-sm font-semibold tracking-widest text-white/80 hover:text-white uppercase relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-green hover:after:w-full after:transition-all after:duration-300">作品</a>
+        <a href="#skills" class="nav-link text-xs lg:text-sm font-semibold tracking-widest text-white/80 hover:text-white uppercase relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-green hover:after:w-full after:transition-all after:duration-300">能力</a>
+        <a href="#contact" class="nav-link text-xs lg:text-sm font-semibold tracking-widest text-white/80 hover:text-white uppercase relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-green hover:after:w-full after:transition-all after:duration-300">求职</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="glass-button hidden md:inline-flex px-5 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase text-white items-center gap-2 hover:border-brand-green hover:text-brand-green transition-all duration-300 shadow-lg">
+          联系我
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-full glass-button flex items-center justify-center" aria-label="打开菜单" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0b191e]/95 backdrop-blur-xl border-t border-white/10 px-6 py-6 flex-col gap-4">
+      <a href="#about" class="mobile-link py-3 text-sm font-semibold tracking-widest text-white/85 uppercase border-b border-white/10">01 · 关于</a>
+      <a href="#experience" class="mobile-link py-3 text-sm font-semibold tracking-widest text-white/85 uppercase border-b border-white/10">02 · 经历</a>
+      <a href="#work" class="mobile-link py-3 text-sm font-semibold tracking-widest text-white/85 uppercase border-b border-white/10">03 · 作品</a>
+      <a href="#skills" class="mobile-link py-3 text-sm font-semibold tracking-widest text-white/85 uppercase border-b border-white/10">04 · 能力</a>
+      <a href="#contact" class="mobile-link py-3 text-sm font-semibold tracking-widest text-white/85 uppercase border-b border-white/10">05 · 求职</a>
+      <a href="mailto:1918436605@qq.com?subject=求职申请_蒋康_市场营销" class="mobile-link bg-brand-green text-[#0b191e] text-sm font-extrabold tracking-widest uppercase px-5 py-3.5 rounded-full flex items-center justify-center gap-2 mt-2">
+        投递求职邮件
+        <i data-lucide="mail" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 pt-32 sm:pt-40 lg:pt-44 pb-32 min-h-screen flex flex-col justify-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="lg:col-span-7 xl:col-span-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-[2px] bg-brand-green rounded-full"></span>
+          <p class="text-xs sm:text-sm font-bold tracking-[0.2em] text-brand-green uppercase">从洞察到增长 · GROWTH THROUGH INSIGHT</p>
+        </div>
+
+        <h1 class="mt-6 font-heading font-extrabold text-4xl sm:text-6xl xl:text-[68px] leading-[1.08] tracking-normal text-white hero-title-shadow uppercase">
+          把洞察变成<br>
+          <span class="font-serif italic font-normal text-brand-green text-glow capitalize text-5xl sm:text-7xl xl:text-[76px] tracking-normal">增长.</span>
+        </h1>
+
+        <p class="mt-7 text-white/80 text-base sm:text-lg font-normal max-w-md leading-relaxed">
+          我是蒋康，广东药科大学市场营销专业毕业生。擅长用数据、内容与 AI 工具，把复杂需求变成可落地的营销方案。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#work" class="bg-brand-green hover:bg-brand-greenHover text-[#0b191e] font-extrabold text-xs sm:text-sm tracking-widest uppercase px-7 py-4 rounded-full flex items-center gap-3 transition-all duration-300 transform hover:scale-[1.03] shadow-lg shadow-brand-green/30 hover:shadow-brand-green/50">
+            查看作品
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <button id="openVideoModal" class="glass-button text-white font-semibold text-xs sm:text-sm tracking-widest uppercase px-5 sm:px-7 py-4 rounded-full flex items-center gap-3 transition-all duration-300 hover:border-white/60">
+            <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+              <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+            </span>
+            播放介绍
+          </button>
+        </div>
+
+        <div class="mt-9 flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-full border border-white/15 bg-white/5 text-[11px] font-semibold tracking-widest text-white/75 uppercase">数据分析</span>
+          <span class="px-3.5 py-2 rounded-full border border-white/15 bg-white/5 text-[11px] font-semibold tracking-widest text-white/75 uppercase">活动策划</span>
+          <span class="px-3.5 py-2 rounded-full border border-white/15 bg-white/5 text-[11px] font-semibold tracking-widest text-white/75 uppercase">内容创作</span>
+          <span class="px-3.5 py-2 rounded-full border border-brand-green/40 bg-brand-green/10 text-[11px] font-semibold tracking-widest text-brand-green uppercase">AI 工作流</span>
+        </div>
+      </div>
+
+      <div class="hidden lg:block lg:col-span-1 xl:col-span-2" aria-hidden="true"></div>
+
+      <div class="lg:col-span-4 flex flex-col justify-center items-start lg:items-end">
+        <div class="max-w-xs space-y-4 w-full lg:w-auto">
+          <div class="glass-card rounded-lg p-5 w-full lg:w-64 reveal">
+            <div class="flex items-center justify-between">
+              <i data-lucide="briefcase" class="w-5 h-5 text-brand-green"></i>
+              <span class="text-[10px] font-bold tracking-widest text-white/50 uppercase">EXPERIENCE</span>
+            </div>
+            <p class="mt-4 font-heading font-extrabold text-4xl text-white">03<span class="text-brand-green">+</span></p>
+            <p class="mt-1 text-[11px] font-bold tracking-widest text-brand-green uppercase">段高质量实习经历</p>
+          </div>
+          <div class="glass-card rounded-lg p-5 w-full lg:w-64 reveal" style="transition-delay: 120ms;">
+            <div class="flex items-center justify-between">
+              <i data-lucide="trending-up" class="w-5 h-5 text-brand-green"></i>
+              <span class="text-[10px] font-bold tracking-widest text-white/50 uppercase">IMPACT</span>
+            </div>
+            <p class="mt-4 font-heading font-extrabold text-4xl text-white">+50<span class="text-brand-green">%</span></p>
+            <p class="mt-1 text-[11px] font-bold tracking-widest text-brand-green uppercase">联合活动当日销量增长</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="relative z-10 border-y border-white/10 bg-[#0b191e]/70 backdrop-blur-sm overflow-hidden py-4" aria-hidden="true">
+    <div class="flex w-max animate-marquee whitespace-nowrap">
+      <div class="flex items-center gap-8 pr-8">
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">市场洞察</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">活动策划</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">内容创作</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">AI 工作流</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">客户沟通</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">增长方案</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+      </div>
+      <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">市场洞察</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">活动策划</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">内容创作</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">AI 工作流</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">客户沟通</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+        <span class="text-xs font-bold tracking-[0.3em] text-white/60 uppercase">增长方案</span>
+        <i data-lucide="asterisk" class="w-4 h-4 text-brand-green"></i>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="relative z-10 py-24 sm:py-32 max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-3 reveal">
+          <span class="text-xs font-bold tracking-[0.25em] text-brand-green uppercase">01</span>
+          <span class="w-10 h-[2px] bg-brand-green rounded-full"></span>
+          <span class="text-xs font-bold tracking-[0.25em] text-white/50 uppercase">关于我</span>
+        </div>
+        <h2 class="mt-5 font-heading font-extrabold text-3xl sm:text-5xl leading-tight tracking-normal text-white reveal">
+          以数据为眼，<span class="font-serif italic font-normal text-brand-green text-glow">以内容为桥.</span>
+        </h2>
+        <p class="mt-6 text-white/75 text-base sm:text-lg leading-relaxed max-w-2xl reveal" style="transition-delay: 80ms;">
+          我是广东药科大学市场营销专业应届毕业生，主修市场营销、消费者行为学、市场调研与品牌管理等课程，专业均分 85+。
+          在校期间通过三段实习积累了从市场调研、需求拆解到活动落地的完整经验，也习惯用 Codex 等 AI 工具提升信息处理与内容产出效率。
+        </p>
+        <p class="mt-4 text-white/75 text-base sm:text-lg leading-relaxed max-w-2xl reveal" style="transition-delay: 160ms;">
+          我相信好的营销不是单点创意，而是一套能反复迭代的流程：洞察需求、定义方案、快速执行、复盘优化。
+        </p>
+
+        <div class="mt-10 grid sm:grid-cols-3 gap-4">
+          <div class="glass-card rounded-lg p-5 reveal">
+            <i data-lucide="search" class="w-5 h-5 text-brand-green"></i>
+            <h3 class="mt-4 text-sm font-bold text-white">市场洞察</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">从门店、用户与竞品中寻找真实信号。</p>
+          </div>
+          <div class="glass-card rounded-lg p-5 reveal" style="transition-delay: 80ms;">
+            <i data-lucide="messages-square" class="w-5 h-5 text-brand-green"></i>
+            <h3 class="mt-4 text-sm font-bold text-white">客户沟通</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">把客户语言翻译成可执行的产品与方案。</p>
+          </div>
+          <div class="glass-card rounded-lg p-5 reveal" style="transition-delay: 160ms;">
+            <i data-lucide="sparkles" class="w-5 h-5 text-brand-green"></i>
+            <h3 class="mt-4 text-sm font-bold text-white">AI 创作</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">用 AI 工具放大内容生产与复盘效率。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-lg p-7 sm:p-8 reveal">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold tracking-widest text-brand-green uppercase">教育背景</p>
+              <h3 class="mt-2 font-heading font-extrabold text-xl text-white">广东药科大学</h3>
+              <p class="mt-1 text-sm text-white/65">市场营销专业 · 本科</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full border border-brand-green/40 bg-brand-green/10 text-[11px] font-bold tracking-widest text-brand-green uppercase whitespace-nowrap">均分 85+</span>
+          </div>
+
+          <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+            <i data-lucide="calendar" class="w-4 h-4 text-brand-green shrink-0"></i>
+            <p class="text-sm text-white/75">2022.9 - 2026.6 · 广东广州</p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="chip">市场营销学</span>
+            <span class="chip">消费者行为学</span>
+            <span class="chip">市场调研</span>
+            <span class="chip">品牌管理</span>
+            <span class="chip">广告学</span>
+            <span class="chip">电子商务</span>
+            <span class="chip">ERP 沙盘</span>
+            <span class="chip">财务管理</span>
+          </div>
+
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+              <p class="font-heading font-extrabold text-2xl text-brand-green">100+</p>
+              <p class="mt-1 text-[11px] font-bold tracking-widest text-white/55 uppercase">小时一对一授课</p>
+            </div>
+            <div class="rounded-lg border border-white/10 bg-white/5 p-4">
+              <p class="font-heading font-extrabold text-2xl text-brand-green">10+</p>
+              <p class="mt-1 text-[11px] font-bold tracking-widest text-white/55 uppercase">套定制课件</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="relative z-10 py-24 sm:py-32 border-t border-white/10 bg-[#0d1d22]/60">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="flex items-center gap-3 reveal">
+        <span class="text-xs font-bold tracking-[0.25em] text-brand-green uppercase">02</span>
+        <span class="w-10 h-[2px] bg-brand-green rounded-full"></span>
+        <span class="text-xs font-bold tracking-[0.25em] text-white/50 uppercase">经历</span>
+      </div>
+      <div class="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 reveal">
+        <h2 class="font-heading font-extrabold text-3xl sm:text-5xl leading-tight tracking-normal text-white max-w-2xl">
+          三段实习，<span class="font-serif italic font-normal text-brand-green text-glow">一场完整的增长练习.</span>
+        </h2>
+        <p class="text-white/65 max-w-md leading-relaxed">从面向 C 端学员的运营，到面向 B 端客户的产品沟通，再到医药零售渠道的营销落地，每一步都在靠近真实市场。</p>
+      </div>
+
+      <div class="mt-14 space-y-8">
+        <div class="relative pl-8 sm:pl-10 pb-2 border-l border-white/10 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-green ring-4 ring-brand-green/20"></span>
+          <div class="glass-card rounded-lg p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-bold tracking-widest text-brand-green uppercase">2025.12 - 2026.4 · 营销管培生</p>
+                <h3 class="mt-2 font-heading font-extrabold text-xl sm:text-2xl text-white">津药药业科技有限公司</h3>
+              </div>
+              <span class="metric-badge">+50% 销量</span>
+            </div>
+            <ul class="mt-5 grid gap-3 text-sm text-white/70 leading-relaxed sm:grid-cols-2">
+              <li class="flex gap-3"><i data-lucide="store" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>每周深入调研 50+ 家终端门店，持续跟踪医药市场动态。</span></li>
+              <li class="flex gap-3"><i data-lucide="megaphone" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>主导尤卓尔与大参林联合活动，当日销量从日均 20 盒提升至 40 盒。</span></li>
+              <li class="flex gap-3"><i data-lucide="handshake" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>随领导参与大参林总部合作洽谈及合同签署，理解医药 KA 渠道商务模式。</span></li>
+              <li class="flex gap-3"><i data-lucide="presentation" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>面向店员开展产品知识培训，提升终端推荐力与销售转化。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="relative pl-8 sm:pl-10 pb-2 border-l border-white/10 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-green ring-4 ring-brand-green/20"></span>
+          <div class="glass-card rounded-lg p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-bold tracking-widest text-brand-green uppercase">2025.5 - 2025.9 · 实习生</p>
+                <h3 class="mt-2 font-heading font-extrabold text-xl sm:text-2xl text-white">三蚁科技</h3>
+              </div>
+              <span class="metric-badge">B2B 客户沟通</span>
+            </div>
+            <ul class="mt-5 grid gap-3 text-sm text-white/70 leading-relaxed sm:grid-cols-2">
+              <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>拜访客户讲解产品功能与应用场景，整理输出需求文档，为产品优化提供输入。</span></li>
+              <li class="flex gap-3"><i data-lucide="file-bar-chart" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>定期撰写市场行情与竞品分析报告，提炼产品差异化卖点。</span></li>
+              <li class="flex gap-3"><i data-lucide="git-merge" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>担任客户与内部技术团队的沟通桥梁，将需求转化为可执行描述。</span></li>
+              <li class="flex gap-3"><i data-lucide="presentation" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>负责产品介绍 PPT 策划制作，并多次面向客户完成现场演示。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="relative pl-8 sm:pl-10 pb-2 border-l border-white/10 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-green ring-4 ring-brand-green/20"></span>
+          <div class="glass-card rounded-lg p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-bold tracking-widest text-brand-green uppercase">2022.12 - 2025.4 · 一对一导师</p>
+                <h3 class="mt-2 font-heading font-extrabold text-xl sm:text-2xl text-white">家教中介</h3>
+              </div>
+              <span class="metric-badge">100+ 新增学员</span>
+            </div>
+            <ul class="mt-5 grid gap-3 text-sm text-white/70 leading-relaxed sm:grid-cols-2">
+              <li class="flex gap-3"><i data-lucide="user-check" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>独立负责初三化学一对一辅导，完成学情诊断、需求分析与个性化方案制定。</span></li>
+              <li class="flex gap-3"><i data-lucide="line-chart" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>累计授课 100 小时，制作 10+ 套 PPT 课件，学生期末成绩提升 20 分。</span></li>
+              <li class="flex gap-3"><i data-lucide="repeat" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>设计转介绍机制与激励规则，促成十多位家长主动转介绍，累计新增学员上百名。</span></li>
+              <li class="flex gap-3"><i data-lucide="workflow" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>沉淀目标设定到效果复盘的可复用备课 SOP，将抽象知识转化为可视化内容。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="relative pl-8 sm:pl-10 border-l border-white/10 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-green ring-4 ring-brand-green/20"></span>
+          <div class="glass-card rounded-lg p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-bold tracking-widest text-brand-green uppercase">校园实践 · 持续进行中</p>
+                <h3 class="mt-2 font-heading font-extrabold text-xl sm:text-2xl text-white">组织策划与公益实践</h3>
+              </div>
+              <span class="metric-badge">统筹执行</span>
+            </div>
+            <ul class="mt-5 grid gap-3 text-sm text-white/70 leading-relaxed sm:grid-cols-2">
+              <li class="flex gap-3"><i data-lucide="trophy" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>担任班级体育委员，策划组织院级篮球赛与运动会，负责赛程安排与现场执行。</span></li>
+              <li class="flex gap-3"><i data-lucide="building-2" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>主导校园公共空间改造项目，与校方多部门协调推进落地。</span></li>
+              <li class="flex gap-3"><i data-lucide="heart-handshake" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>参与疫苗血清志愿者、校园美化、爱心义卖等公益行动。</span></li>
+              <li class="flex gap-3"><i data-lucide="users" class="w-4 h-4 text-brand-green shrink-0 mt-0.5"></i><span>策划五一工友关怀系列活动，锻炼统筹与多方沟通能力。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="relative z-10 py-24 sm:py-32 max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="flex items-center gap-3 reveal">
+      <span class="text-xs font-bold tracking-[0.25em] text-brand-green uppercase">03</span>
+      <span class="w-10 h-[2px] bg-brand-green rounded-full"></span>
+      <span class="text-xs font-bold tracking-[0.25em] text-white/50 uppercase">作品</span>
+    </div>
+    <div class="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 reveal">
+      <h2 class="font-heading font-extrabold text-3xl sm:text-5xl leading-tight tracking-normal text-white max-w-3xl">
+        从策划到落地的<span class="font-serif italic font-normal text-brand-green text-glow">真实案例.</span>
+      </h2>
+      <p class="text-white/65 max-w-md leading-relaxed">这些作品来自实习与校园实践，覆盖渠道营销、B2B 沟通、私域增长与项目管理。</p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <article class="lg:col-span-7 glass-card rounded-lg overflow-hidden group reveal">
+        <div class="relative aspect-[16/9] overflow-hidden bg-white/5">
+          <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1400&q=80"
+            alt="尤卓尔与大参林联合营销活动"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <div class="hidden absolute inset-0 project-fallback"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b191e] via-[#0b191e]/20 to-transparent"></div>
+          <span class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#0b191e]/80 border border-white/15 backdrop-blur-md text-[10px] font-bold tracking-widest text-brand-green uppercase">渠道活动 · 医药零售</span>
+          <span class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-brand-green text-[#0b191e] text-xs font-extrabold tracking-widest uppercase">+50%</span>
+        </div>
+        <div class="p-6 sm:p-7">
+          <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">尤卓尔 × 大参林 联合营销</h3>
+          <p class="mt-3 text-sm sm:text-base text-white/70 leading-relaxed">从 50+ 家门店的终端调研切入，设计联合活动、店员培训与现场执行方案，推动合作活动当日销量翻倍。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="chip">门店调研</span>
+            <span class="chip">活动策划</span>
+            <span class="chip">商务洽谈</span>
+            <span class="chip">店员培训</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="lg:col-span-5 grid gap-6">
+        <article class="glass-card rounded-lg overflow-hidden group reveal">
+          <div class="relative aspect-[16/9] overflow-hidden bg-white/5">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80"
+              alt="AI 驱动的产品演示与客户需求体系"
+              loading="lazy"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden absolute inset-0 project-fallback"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b191e] via-[#0b191e]/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#0b191e]/80 border border-white/15 backdrop-blur-md text-[10px] font-bold tracking-widest text-brand-green uppercase">B2B 沟通 · 需求管理</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">AI 产品演示与需求体系</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed">把客户反馈沉淀为需求文档，用竞品分析与差异化卖点支撑产品演示策略。</p>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-lg overflow-hidden group reveal">
+          <div class="relative aspect-[16/9] overflow-hidden bg-white/5">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80"
+              alt="家教品牌化增长系统"
+              loading="lazy"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden absolute inset-0 project-fallback"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b191e] via-[#0b191e]/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#0b191e]/80 border border-white/15 backdrop-blur-md text-[10px] font-bold tracking-widest text-brand-green uppercase">私域增长 · 转介绍机制</span>
+            <span class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-brand-green text-[#0b191e] text-xs font-extrabold tracking-widest uppercase">100+ 学员</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">家教品牌化增长系统</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed">用个性化方案、家长反馈机制和转介绍激励，把教学服务做成可复制的增长流程。</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="lg:col-span-7 glass-card rounded-lg overflow-hidden group reveal">
+        <div class="relative aspect-[16/9] overflow-hidden bg-white/5">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80"
+            alt="校园公共空间改造与五一系列活动"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <div class="hidden absolute inset-0 project-fallback"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b191e] via-[#0b191e]/20 to-transparent"></div>
+          <span class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#0b191e]/80 border border-white/15 backdrop-blur-md text-[10px] font-bold tracking-widest text-brand-green uppercase">项目管理 · 校园活动</span>
+        </div>
+        <div class="p-6 sm:p-7">
+          <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">校园公共空间改造与五一系列</h3>
+          <p class="mt-3 text-sm sm:text-base text-white/70 leading-relaxed">与校方多部门协调推进空间改造项目，并统筹五一工友关怀、院级球赛等活动的赛程、现场与团队执行。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="chip">跨部门协调</span>
+            <span class="chip">赛程规划</span>
+            <span class="chip">现场执行</span>
+            <span class="chip">公益行动</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="lg:col-span-5 glass-card rounded-lg overflow-hidden group reveal">
+        <div class="relative aspect-[16/9] overflow-hidden bg-white/5">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=80"
+            alt="营销视觉内容创作"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+          <div class="hidden absolute inset-0 project-fallback"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b191e] via-[#0b191e]/20 to-transparent"></div>
+          <span class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#0b191e]/80 border border-white/15 backdrop-blur-md text-[10px] font-bold tracking-widest text-brand-green uppercase">内容创作 · 视频剪辑</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">营销视觉内容创作</h3>
+          <p class="mt-2 text-sm text-white/70 leading-relaxed">使用 Premiere Pro 与剪映独立完成营销素材剪辑，支持活动宣发与产品演示。</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="chip">Premiere Pro</span>
+            <span class="chip">剪映</span>
+            <span class="chip">PPT 策划</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="relative z-10 py-24 sm:py-32 border-t border-white/10 bg-[#0d1d22]/60">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="flex items-center gap-3 reveal">
+        <span class="text-xs font-bold tracking-[0.25em] text-brand-green uppercase">04</span>
+        <span class="w-10 h-[2px] bg-brand-green rounded-full"></span>
+        <span class="text-xs font-bold tracking-[0.25em] text-white/50 uppercase">能力</span>
+      </div>
+      <h2 class="mt-5 font-heading font-extrabold text-3xl sm:text-5xl leading-tight tracking-normal text-white max-w-3xl reveal">
+        能力不是清单，<span class="font-serif italic font-normal text-brand-green text-glow">是解决问题的习惯.</span>
+      </h2>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-lg p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-4">
+            <span class="w-11 h-11 rounded-lg bg-brand-green/15 border border-brand-green/30 flex items-center justify-center shrink-0">
+              <i data-lucide="bot" class="w-5 h-5 text-brand-green"></i>
+            </span>
+            <div>
+              <h3 class="font-heading font-extrabold text-lg text-white">AI 工具应用</h3>
+              <p class="text-xs font-semibold tracking-widest text-brand-green uppercase">AI WORKFLOWS</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm sm:text-base text-white/70 leading-relaxed">熟练使用 Codex 等 AI 工具融入日常工作流，显著提升信息处理、内容产出与复盘效率。</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-6 sm:p-8 reveal" style="transition-delay: 80ms;">
+          <div class="flex items-center gap-4">
+            <span class="w-11 h-11 rounded-lg bg-brand-green/15 border border-brand-green/30 flex items-center justify-center shrink-0">
+              <i data-lucide="video" class="w-5 h-5 text-brand-green"></i>
+            </span>
+            <div>
+              <h3 class="font-heading font-extrabold text-lg text-white">视频创作</h3>
+              <p class="text-xs font-semibold tracking-widest text-brand-green uppercase">VIDEO PRODUCTION</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm sm:text-base text-white/70 leading-relaxed">熟练使用 Premiere Pro、剪映等工具，独立完成营销素材剪辑与活动宣发视频。</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-4">
+            <span class="w-11 h-11 rounded-lg bg-brand-green/15 border border-brand-green/30 flex items-center justify-center shrink-0">
+              <i data-lucide="messages-square" class="w-5 h-5 text-brand-green"></i>
+            </span>
+            <div>
+              <h3 class="font-heading font-extrabold text-lg text-white">沟通推动</h3>
+              <p class="text-xs font-semibold tracking-widest text-brand-green uppercase">COLLABORATION</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm sm:text-base text-white/70 leading-relaxed">具备跨部门协作意识，能高效联动产品、运营等多方资源，把需求推到落地。</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-6 sm:p-8 reveal" style="transition-delay: 80ms;">
+          <div class="flex items-center gap-4">
+            <span class="w-11 h-11 rounded-lg bg-brand-green/15 border border-brand-green/30 flex items-center justify-center shrink-0">
+              <i data-lucide="rocket" class="w-5 h-5 text-brand-green"></i>
+            </span>
+            <div>
+              <h3 class="font-heading font-extrabold text-lg text-white">自驱执行</h3>
+              <p class="text-xs font-semibold tracking-widest text-brand-green uppercase">OWNERSHIP</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm sm:text-base text-white/70 leading-relaxed">内在驱动力强，勇于接受挑战，能在快节奏环境中保持稳定输出。</p>
+        </div>
+      </div>
+
+      <div class="mt-10 glass-card rounded-lg p-6 sm:p-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p class="text-xs font-bold tracking-widest text-brand-green uppercase">常用工具箱</p>
+          <p class="text-xs font-semibold tracking-widest text-white/45 uppercase">TOOLKIT</p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <span class="tool-chip"><i data-lucide="bot" class="w-3.5 h-3.5"></i>Codex</span>
+          <span class="tool-chip"><i data-lucide="video" class="w-3.5 h-3.5"></i>Premiere Pro</span>
+          <span class="tool-chip"><i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>剪映</span>
+          <span class="tool-chip"><i data-lucide="presentation" class="w-3.5 h-3.5"></i>Office / PPT</span>
+          <span class="tool-chip"><i data-lucide="box" class="w-3.5 h-3.5"></i>ERP 沙盘</span>
+          <span class="tool-chip"><i data-lucide="file-bar-chart" class="w-3.5 h-3.5"></i>竞品分析</span>
+          <span class="tool-chip"><i data-lucide="database" class="w-3.5 h-3.5"></i>市场调研</span>
+          <span class="tool-chip"><i data-lucide="users" class="w-3.5 h-3.5"></i>需求文档</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="relative z-10 py-24 sm:py-32 max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="flex items-center gap-3 reveal">
+      <span class="text-xs font-bold tracking-[0.25em] text-brand-green uppercase">05</span>
+      <span class="w-10 h-[2px] bg-brand-green rounded-full"></span>
+      <span class="text-xs font-bold tracking-[0.25em] text-white/50 uppercase">求职意向</span>
+    </div>
+    <div class="mt-5 reveal">
+      <h2 class="font-heading font-extrabold text-4xl sm:text-6xl leading-[1.08] tracking-normal text-white">期待加入你的<span class="font-serif italic font-normal text-brand-green text-glow capitalize">团队.</span></h2>
+      <p class="mt-6 text-white/70 text-base sm:text-lg leading-relaxed max-w-xl">目前正在寻找市场营销、市场策划、品牌推广方向的全职岗位，可尽快到岗。如有合适的岗位机会，欢迎联系我安排面试。</p>
+    </div>
+
+    <div class="mt-12 glass-card rounded-lg p-6 sm:p-8 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-xs font-bold tracking-widest text-brand-green uppercase">求职意向</p>
+        <p class="text-xs font-semibold tracking-widest text-white/45 uppercase">JOB INTENT</p>
+      </div>
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-lg border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="target" class="w-4 h-4 text-brand-green"></i>
+            <p class="text-[11px] font-bold tracking-widest text-white/45 uppercase">意向岗位</p>
+          </div>
+          <p class="mt-3 text-base sm:text-lg font-bold text-white">市场营销 / 市场策划 / 品牌推广</p>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brand-green"></i>
+            <p class="text-[11px] font-bold tracking-widest text-white/45 uppercase">意向城市</p>
+          </div>
+          <p class="mt-3 text-base sm:text-lg font-bold text-white">广东广州</p>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-green"></i>
+            <p class="text-[11px] font-bold tracking-widest text-white/45 uppercase">到岗时间</p>
+          </div>
+          <p class="mt-3 text-base sm:text-lg font-bold text-white">可尽快到岗 · 全职</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <a href="tel:19886324645" class="glass-card rounded-lg p-6 sm:p-7 flex flex-col gap-4 hover:border-brand-green/40 transition-colors reveal">
+        <span class="w-11 h-11 rounded-lg bg-brand-green/15 border border-brand-green/30 flex items-center justify-center">
+          <i data-lucide="phone" class="w-5 h-5 text-brand-green"></i>
+        </span>
+        <div>
+          <p class="text-xs font-bold tracking-widest text-white/45 uppercase">电话</p>
+          <p class="mt-2 text-base sm:text-lg font-semibold text-white break-all">19886324645</p>
+        </div>
+      </a>
+      <a href="mailto:1918436605@qq.com" class="glass-card rounded-lg p-6 sm:p-7 flex flex-col gap-4 hover:border-brand-green/40 transition-colors reveal" style="transition-delay: 80ms;">
+        <span class="w-11 h-11 rounded-lg bg-brand-green/15 border border-brand-green/30 flex items-center justify-center">
+          <i data-lucide="mail" class="w-5 h-5 text-brand-green"></i>
+        </span>
+        <div>
+          <p class="text-xs font-bold tracking-widest text-white/45 uppercase">邮箱</p>
+          <p class="mt-2 text-base sm:text-lg font-semibold text-white break-all">1918436605@qq.com</p>
+        </div>
+      </a>
+      <div class="glass-card rounded-lg p-6 sm:p-7 flex flex-col gap-4 reveal" style="transition-delay: 160ms;">
+        <span class="w-11 h-11 rounded-lg bg-brand-green/15 border border-brand-green/30 flex items-center justify-center">
+          <i data-lucide="map-pin" class="w-5 h-5 text-brand-green"></i>
+        </span>
+        <div>
+          <p class="text-xs font-bold tracking-widest text-white/45 uppercase">所在城市</p>
+          <p class="mt-2 text-base sm:text-lg font-semibold text-white">广东广州 · 可线下面试</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 reveal">
+      <a href="mailto:1918436605@qq.com?subject=求职申请_蒋康_市场营销" class="inline-flex items-center gap-3 bg-brand-green hover:bg-brand-greenHover text-[#0b191e] font-extrabold text-xs sm:text-sm tracking-widest uppercase px-7 py-4 rounded-full transition-all duration-300 transform hover:scale-[1.03] shadow-lg shadow-brand-green/30 hover:shadow-brand-green/50">
+        发送求职邮件
+        <i data-lucide="mail" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </section>
+
+  <footer class="fixed bottom-0 left-0 right-0 z-20 pointer-events-none">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-3 sm:py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button id="toggleAudioBtn" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="切换背景视频声音">
+          <i data-lucide="volume-x" class="w-4 h-4"></i>
+        </button>
+        <button id="togglePlayBtn" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="播放或暂停背景视频">
+          <i data-lucide="pause" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <a href="#top" class="hidden sm:flex flex-col items-center gap-2 pointer-events-auto group">
+        <span class="w-7 h-11 rounded-full border-2 border-white/30 group-hover:border-brand-green flex justify-center pt-2 transition-colors">
+          <span class="w-1 h-2 rounded-full bg-brand-green animate-bounce-slow"></span>
+        </span>
+        <span class="text-[10px] font-semibold tracking-[0.25em] text-white/50 uppercase">返回顶部</span>
+      </a>
+
+      <p class="text-[11px] font-medium tracking-widest text-white/40 uppercase pointer-events-auto">JIANG KANG PORTFOLIO · 2026</p>
+    </div>
+  </footer>
+
+  <div id="videoModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-xl p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="作品集介绍视频">
+    <div class="max-w-4xl w-full bg-[#0b191e] border border-white/20 rounded-xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <p class="text-sm font-bold tracking-widest text-white/80 uppercase">蒋康 · 作品集速览</p>
+        <button id="closeVideoModal" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="关闭视频">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <video id="modalVideo" controls playsinline preload="metadata" class="w-full aspect-video bg-black">
+        <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/hero-bg-glass-ball-1_5mb.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
